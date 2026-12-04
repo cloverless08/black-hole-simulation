@@ -21,6 +21,8 @@ file(GLOB_RECURSE ALL_SOURCES CONFIGURE_DEPENDS
 
 add_executable(CSC1060_CAPSTONE_PROJECT ${ALL_SOURCES})
 
+target_compile_definitions(CSC1060_CAPSTONE_PROJECT PRIVATE _USE_MATH_DEFINES SDL_MAIN_HANDLED)
+
 
 target_compile_options(CSC1060_CAPSTONE_PROJECT PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-g -fno-omit-frame-pointer>
@@ -32,5 +34,4 @@ target_include_directories(CSC1060_CAPSTONE_PROJECT PRIVATE
 
 target_link_libraries(CSC1060_CAPSTONE_PROJECT PRIVATE
         SDL2::SDL2
-        SDL2::SDL2main
 )

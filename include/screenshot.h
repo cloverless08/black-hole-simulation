@@ -11,6 +11,10 @@
 #include <format>
 #include <string>
 
+#include <sstream>
+#include <iomanip>
+#include <ctime>
+
 #include <main_utils.h>
 
 // called when s is pressed

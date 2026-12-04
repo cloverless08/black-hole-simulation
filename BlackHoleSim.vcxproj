@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6C1B7A52-3E4D-4F7A-9B0E-1D2C3A4B5C6D}</ProjectGuid>
+    <RootNamespace>BlackHoleSim</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <!-- Toolset: VS 2022 uses v143, VS 2026 uses v145. Picked automatically so no retargeting is needed. -->
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)'=='17.0'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)'!='17.0'">v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(Configuration)\</IntDir>
+    <TargetName>BlackHoleSim</TargetName>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <!-- Settings shared by Debug and Release -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)deps\SDL2\include;$(ProjectDir)deps\SDL2\include\SDL2;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_USE_MATH_DEFINES;SDL_MAIN_HANDLED;_CRT_SECURE_NO_WARNINGS;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <DisableSpecificWarnings>4244;4267;4305;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)deps\SDL2\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL2.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /y /d "$(ProjectDir)deps\SDL2\lib\x64\SDL2.dll" "$(OutDir)"</Command>
+      <Message>Copying SDL2.dll next to BlackHoleSim.exe</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\keybinds.cpp" />
+    <ClCompile Include="src\loop.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\postprocessing.cpp" />
+    <ClCompile Include="src\threading.cpp" />
+    <ClCompile Include="raytrace\camera.cpp" />
+    <ClCompile Include="raytrace\geodesicrayintegrator.cpp" />
+    <ClCompile Include="raytrace\linearrayintegrator.cpp" />
+    <ClCompile Include="raytrace\marchingrayintegrator.cpp" />
+    <ClCompile Include="raytrace\ray.cpp" />
+    <ClCompile Include="raytrace\objects\lightbase.cpp" />
+    <ClCompile Include="raytrace\objects\object_base.cpp" />
+    <ClCompile Include="raytrace\objects\objsphere.cpp" />
+    <ClCompile Include="raytrace\objects\pointlight.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\keybinds.h" />
+    <ClInclude Include="include\loop.h" />
+    <ClInclude Include="include\main_utils.h" />
+    <ClInclude Include="include\postprocessing.h" />
+    <ClInclude Include="include\screenshot.h" />
+    <ClInclude Include="include\stb_image_write.h" />
+    <ClInclude Include="include\threading.h" />
+    <ClInclude Include="include\vec.h" />
+    <ClInclude Include="raytrace\camera.h" />
+    <ClInclude Include="raytrace\ray.h" />
+    <ClInclude Include="raytrace\rayintegrator.h" />
+    <ClInclude Include="raytrace\objects\lightbase.h" />
+    <ClInclude Include="raytrace\objects\object_base.h" />
+    <ClInclude Include="raytrace\objects\objsphere.h" />
+    <ClInclude Include="raytrace\objects\pointlight.h" />
+    <ClInclude Include="qbLinearAlgebra\qbVector.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{1A2B3C4D-0001-4000-8000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include">
+      <UniqueIdentifier>{1A2B3C4D-0002-4000-8000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="raytrace">
+      <UniqueIdentifier>{1A2B3C4D-0003-4000-8000-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="raytrace\objects">
+      <UniqueIdentifier>{1A2B3C4D-0004-4000-8000-000000000004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qbLinearAlgebra">
+      <UniqueIdentifier>{1A2B3C4D-0005-4000-8000-000000000005}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\keybinds.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\loop.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\main.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\postprocessing.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\threading.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="raytrace\camera.cpp"><Filter>raytrace</Filter></ClCompile>
+    <ClCompile Include="raytrace\geodesicrayintegrator.cpp"><Filter>raytrace</Filter></ClCompile>
+    <ClCompile Include="raytrace\linearrayintegrator.cpp"><Filter>raytrace</Filter></ClCompile>
+    <ClCompile Include="raytrace\marchingrayintegrator.cpp"><Filter>raytrace</Filter></ClCompile>
+    <ClCompile Include="raytrace\ray.cpp"><Filter>raytrace</Filter></ClCompile>
+    <ClCompile Include="raytrace\objects\lightbase.cpp"><Filter>raytrace\objects</Filter></ClCompile>
+    <ClCompile Include="raytrace\objects\object_base.cpp"><Filter>raytrace\objects</Filter></ClCompile>
+    <ClCompile Include="raytrace\objects\objsphere.cpp"><Filter>raytrace\objects</Filter></ClCompile>
+    <ClCompile Include="raytrace\objects\pointlight.cpp"><Filter>raytrace\objects</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\keybinds.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="include\loop.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="include\main_utils.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="include\postprocessing.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="include\screenshot.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="include\stb_image_write.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="include\threading.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="include\vec.h"><Filter>include</Filter></ClInclude>
+    <ClInclude Include="raytrace\camera.h"><Filter>raytrace</Filter></ClInclude>
+    <ClInclude Include="raytrace\ray.h"><Filter>raytrace</Filter></ClInclude>
+    <ClInclude Include="raytrace\rayintegrator.h"><Filter>raytrace</Filter></ClInclude>
+    <ClInclude Include="raytrace\objects\lightbase.h"><Filter>raytrace\objects</Filter></ClInclude>
+    <ClInclude Include="raytrace\objects\object_base.h"><Filter>raytrace\objects</Filter></ClInclude>
+    <ClInclude Include="raytrace\objects\objsphere.h"><Filter>raytrace\objects</Filter></ClInclude>
+    <ClInclude Include="raytrace\objects\pointlight.h"><Filter>raytrace\objects</Filter></ClInclude>
+    <ClInclude Include="qbLinearAlgebra\qbVector.h"><Filter>qbLinearAlgebra</Filter></ClInclude>
+  </ItemGroup>
+</Project>

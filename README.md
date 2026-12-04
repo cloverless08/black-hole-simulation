@@ -1,10 +1,11 @@
+
+
 # CSC1060 Capstone - Black Hole Sim
 
-A (not quite) real-time visual simulation of a Black Hole, including Doppler Effect, Gravitational Lensing, Accretion Disk, and Halo. Build around an RK4 Goedesic Ray Integrator that finds the best path for
-light through curved spacetime. 
+A (not quite) real-time visual simulation of a Black Hole, including Doppler Effect, Gravitational Lensing, Accretion Disk, and Halo.
 
 CPU traced representation of light rays passing through a black hole in space entirely in C++.
- - Calculates light rays, Runge Kutta 4 and Geodesic bending, and black hole effects
+ - Calculates light rays, RK4 and Geodesic bending, and black hole effects
  - Each pixel gets an RBG value in a pixel buffer
  - SDL2 renders pixel buffer to screen using GPU (requires graphics card or modern CPU with an igpu)
 
